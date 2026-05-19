@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello! | ASCII Stickman</title>
+  <style>
+    /* ===== Digital Black & Green Theme ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0a0a0a;
+      color: #00ff41;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    /* Optional scanline overlay for a retro-digital feel */
+    .scanlines {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 255, 65, 0.03) 0px,
+        rgba(0, 255, 65, 0.03) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 20;
+    }
+
+    h1 {
+      font-size: 5rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      text-shadow: 0 0 10px #00ff41, 0 0 20px #00ff41;
+      margin-bottom: 2rem;
+    }
+
+    pre {
+      font-size: 2rem;
+      line-height: 1.2;
+      text-shadow: 0 0 8px #00ff41;
+      margin: 0 auto;
+      display: inline-block;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="scanlines"></div>
+  <div class="container">
+    <h1>hello!</h1>
+    <pre id="stickman"></pre>
+  </div>
+
+  <script>
+    // ASCII frames for the waving stickman
+    const frame1 = [
+      " \\o/ ",
+      "  |  ",
+      " / \\ "
+    ].join("\n");
+
+    const frame2 = [
+      "  o  ",
+      " /|\\ ",
+      " / \\ "
+    ].join("\n");
+
+    const stickmanElement = document.getElementById("stickman");
+
+    // Start with frame1, then alternate every 500ms
+    let showFrame1 = true;
+    stickmanElement.textContent = frame1;
+
+    setInterval(() => {
+      showFrame1 = !showFrame1;
+      stickmanElement.textContent = showFrame1 ? frame1 : frame2;
+    }, 500);
+  </script>
+</body>
+</html>
